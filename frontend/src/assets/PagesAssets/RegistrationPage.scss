@@ -1,0 +1,234 @@
+$background-color: #1c1c1c;
+$card-color: #2a2a2a;
+$input-bg-color: #3a3a3a;
+$placeholder-color: #aaaaaa;
+$btn-bg-color: #4caf50;
+$btn-hover-bg-color: #5a5a5a;
+$text-color: #ffffff;
+$btn-text-color: #1a1a1a;
+
+.registration-container {
+    background-color: $background-color;
+    min-height: 120vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    margin-top: 50px;
+    z-index: 1;
+
+    .registration-card {
+        background-color: $card-color;
+        border-radius: 10px;
+        padding: 2rem;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        margin-top: -150px;
+
+        .registration-title {
+            color: $btn-bg-color;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .registration-input {
+            background-color: $input-bg-color;
+            border: 1px solid #444;
+            color: $text-color;
+            padding: 0.75rem;
+            border-radius: 5px;
+
+            &::placeholder {
+                color: $placeholder-color;
+            }
+        }
+
+        .registration-btn {
+            padding: 0.5rem 1rem;
+            background-color: $btn-bg-color;
+            color: $btn-text-color;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+
+            &:hover {
+                background-color: $btn-hover-bg-color;
+            }
+        }
+    }
+}
+
+.circle-animation-wrapper {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    .rectangle {
+        margin-top: 85px;
+        position: absolute;
+        width: 480px;
+        height: 580px;
+        border: 3px solid #4caf50;
+        opacity: 0.5;
+        animation: wave 4s infinite ease-in-out, changeRadius 4s infinite ease-in-out;
+        border-radius: 150px 50px 100px 50px;
+
+        &.rectangle-1 {
+            width:830px;
+            height: 600px;
+            transform: rotate(5deg);
+            animation-duration: 5s, 5s;
+        }
+
+        &.rectangle-2 {
+            width:900px;
+            height: 620px;
+            transform: rotate(-5deg);
+            animation-duration: 6s, 6s;
+        }
+
+        &.rectangle-3 {
+            width: 1000px;
+            height: 720px;
+            transform: rotate(10deg);
+            animation-duration: 7s, 7s;
+        }
+
+        &.rectangle-4 {
+            width: 850px;
+            height: 750px;
+            transform: rotate(15deg);
+            animation-duration: 8s, 8s;
+        }
+
+        &.rectangle-5 {
+            width:950px;
+            height: 680px;
+            transform: rotate(-15deg);
+            animation-duration: 9s, 9s;
+        }
+    }
+}
+
+@keyframes wave {
+    0%, 100% {
+        transform: scale(1) translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.1) translateY(10px) rotate(2deg);
+    }
+}
+
+@keyframes changeRadius {
+    0%, 100% {
+        border-radius: 150px 50px 100px 50px;
+    }
+    25% {
+        border-radius: 250px 150px 200px 150px;
+    }
+    50% {
+        border-radius: 100px 250px 50px 200px;
+    }
+    75% {
+        border-radius: 50px 200px 150px 250px;
+    }
+}
+
+@media (min-height: 2000px) {
+    .registration-container {
+        .registration-card {
+            margin-top: -500px;
+
+        }
+    }
+}
+
+@media (max-width: 1600px) {
+    .circle-animation-wrapper {
+        display: none;
+    }
+
+}
+
+@media (max-width: 1200px) {
+    .registration-card {
+        padding: 1.5rem;
+        margin-top: 60px;
+
+        .registration-title {
+            font-size: 1.6rem;
+        }
+
+        .registration-input {
+            padding: 0.7rem;
+        }
+
+        .registration-btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.95rem;
+        }
+    }
+    .circle-animation-wrapper {
+        display: none;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .registration-card {
+        width: 90%;
+        padding: 1.5rem;
+        margin-top: 70px;
+
+        .registration-title {
+            font-size: 1.4rem;
+        }
+
+        .registration-input {
+            padding: 0.65rem;
+        }
+
+        .registration-btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+    }
+
+    .circle-animation-wrapper {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .registration-card {
+        padding: 1rem;
+        margin-top: 80px;
+
+        .registration-title {
+            font-size: 1.2rem;
+        }
+
+        .registration-input {
+            padding: 0.6rem;
+        }
+
+        .registration-btn {
+            padding: 0.35rem 0.7rem;
+            font-size: 0.85rem;
+        }
+    }
+    .circle-animation-wrapper {
+        display: none;
+    }
+}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <changeSet id="1" author="Alexandr">
+        <sqlFile path="classpath:db/scripts/scheme.sql"/>
+    </changeSet>
+
+    <changeSet id="2" author="Alexandr">
+        <sqlFile path="classpath:db/scripts/add_roles.sql"/>
+    </changeSet>
+
+    <changeSet id="3" author="Alexandr">
+        <sqlFile path="classpath:db/scripts/add_catefories.sql"/>
+    </changeSet>
+
+    <changeSet id="4" author="Alexandr">
+        <sqlFile path="classpath:db/scripts/add_admin.sql"/>
+    </changeSet>
+</databaseChangeLog>
