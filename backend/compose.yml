@@ -1,0 +1,35 @@
+services:
+  postgresql_db:
+    image: postgres:16
+    container_name: finance_tracker_db
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    volumes:
+      - postgresql:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ${BACKEND_PATH}
+      dockerfile: Dockerfile
+    container_name: finance_tracker_backend
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgresql_db
+    env_file:
+      - .env
+
+  frontend:
+    build:
+      context: ${FRONTEND_PATH}
+      dockerfile: Dockerfile
+    container_name: finance_tracker_frontend
+    ports:
+      - "3005:3005"
+    depends_on:
+      - backend
+
+volumes:
+  postgresql: { }

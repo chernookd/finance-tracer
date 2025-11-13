@@ -1,0 +1,61 @@
+server:
+  port: 8081
+
+app:
+  scheduler:
+    interval: 86400s
+
+spring:
+  application:
+    name: FinanceTracker
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/master.xml
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${EMAIL}
+    password: ${EMAIL_PASSWORD}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+  datasource:
+    password: ${POSTGRES_PASSWORD}
+    username: ${POSTGRES_USER}
+    url: ${DATASOURCE_URL}
+    driver-class-name: org.postgresql.Driver
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui
+
+security-properties:
+  jwt:
+    secret-key: ${JWT_SECRET_KEY}
+    token-lifetime: 36000s
+  claim-names:
+    username-claim-name: username
+    authorities_claim_name: authorities
+    email_claim_name: email
+  cors-urls:
+    - ${FRONTED_DOCKER_URL}
+    - ${FRONTEND_LOCAL_URL}
+    - ${FRONTEND_REMOTE_URL}
+    - ""
+  security-filter-properties:
+    permit-all-requests:
+      - "/auth/**"
+      - "/swagger-ui/**"
+      - "/swagger-ui.html"
+      - "/v3/api-docs/**"
+      - "/v2/api-docs/**"
+      - "/chat/**"
+      - "/front-log/**"
+    security-url-pattern: "/**"
+
+
+logging:
+  file.name: ./logs/log.txt
+  level:
+    root: INFO

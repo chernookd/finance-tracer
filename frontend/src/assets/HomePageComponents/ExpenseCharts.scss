@@ -1,0 +1,114 @@
+$chart-bg-color: #2b2b2b;
+$chart-text-color: #ffffff;
+$green-color: #4caf50;
+
+.green-text {
+    color: $green-color;
+}
+
+.expense-charts-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin-top: 20px;
+    padding: 0 15px;
+
+    @media (max-width: 768px) {
+        padding: 0 10px;
+    }
+}
+
+.wallet-select {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 20px;
+    text-align: center;
+
+    label {
+        font-size: 1.2em;
+        color: $green-color;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    select {
+        width: 100%;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        background-color: $chart-bg-color;
+        color: $chart-text-color;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+
+        &:hover {
+            background-color: lighten($chart-bg-color, 10%);
+        }
+
+        &:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px $green-color;
+        }
+    }
+}
+
+.charts-wrapper {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1200px;
+    gap: 20px;
+    flex-wrap: wrap;
+
+    .pie-chart {
+        background-color: $chart-bg-color;
+        padding: 20px;
+        border-radius: 8px;
+        color: $green-color;
+        width: 100%;
+        max-width: 320px;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+        @media (max-width: 768px) {
+            width: 80%;
+            max-width: 80%;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .wallet-select {
+        max-width: 100%;
+    }
+
+    .charts-wrapper {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+
+        .pie-chart {
+            max-width: 100%;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .wallet-select label {
+        font-size: 1em;
+    }
+
+    .wallet-select select {
+        font-size: 0.95em;
+    }
+
+    .pie-chart {
+        padding: 15px;
+    }
+}

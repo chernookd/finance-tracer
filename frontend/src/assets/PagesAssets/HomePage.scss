@@ -1,0 +1,146 @@
+$bg-color: #1f1f1f;
+$card-bg-color: #2b2b2b;
+$table-border-color: #3e3e3e;
+$th-bg-color: #3a3a3a;
+$hover-color: #4a4a4a;
+$text-color: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.2);
+
+.homepage-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    background-color: $bg-color;
+    padding: 20px;
+    gap: 20px;
+}
+
+.main-content {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px;
+    margin-left: 240px;
+    margin-right: 240px;
+    transition: margin 0.3s ease;
+
+    @media (max-width: 768px) {
+        margin-left: 0;
+        margin-right: 0;
+        padding-top: 20px;
+    }
+}
+
+.balance-transaction-wrapper,
+.table-container,
+#charts {
+    background-color: $card-bg-color;
+    border-radius: 8px;
+    padding: 20px;
+    color: $text-color;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 8px $shadow-color;
+    width: 100%;
+    max-width: 900px;
+}
+
+.transactions-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: $text-color;
+    table-layout: auto;
+
+    th, td {
+        padding: 12px;
+        border: 1px solid $table-border-color;
+        text-align: left;
+    }
+
+    th {
+        background-color: $th-bg-color;
+        font-weight: bold;
+    }
+
+    tbody tr:hover {
+        background-color: $hover-color;
+    }
+}
+
+.expense-charts-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+
+    .pie-chart {
+        background-color: $card-bg-color;
+        padding: 20px;
+        border-radius: 8px;
+        color: $text-color;
+        width: 100%;
+        max-width: 320px;
+        box-shadow: 0 4px 8px $shadow-color;
+        text-align: center;
+    }
+}
+
+@media (max-width: 992px) {
+    .homepage-container {
+        padding: 15px;
+    }
+
+    .balance-transaction-wrapper,
+    .table-container,
+    #charts {
+        padding: 15px;
+        margin-bottom: 30px;
+    }
+
+    .transactions-table th, .transactions-table td {
+        padding: 10px;
+    }
+
+    .expense-charts-container .pie-chart {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 700px) {
+    .homepage-container {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .main-content {
+        padding: 0;
+    }
+
+    .balance-transaction-wrapper,
+    .table-container,
+    #charts {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+
+    .expense-charts-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .transactions-table th, .transactions-table td {
+        padding: 8px;
+        font-size: 0.9rem;
+    }
+
+    .expense-charts-container .pie-chart {
+        width: 100%;
+        max-width: none;
+    }
+}

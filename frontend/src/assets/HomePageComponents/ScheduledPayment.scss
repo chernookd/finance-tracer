@@ -1,0 +1,60 @@
+$menu-bg-color: #2a2a2a;
+$menu-text-color: #ffffff;
+$menu-hover-color: #dddddd;
+$font-family: 'Arial', sans-serif;
+
+.scheduled-payment {
+  position: fixed;
+  top: 80px;
+  right: 0;
+  width: 220px;
+  height: 100vh;
+  background-color: $menu-bg-color;
+  padding: 20px;
+  color: $menu-text-color;
+  font-family: $font-family;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  border-radius: 10px 0 0 10px;
+  transition: all 0.3s ease;
+
+  @media (max-width: 1300px) {
+    width: 80%;
+    height: auto;
+    position: relative;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-bottom: 0;
+    top: 0;
+  }
+
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex-grow: 1;
+}
+
+.menu-item {
+  margin-bottom: 15px;
+
+  a {
+    color: $menu-text-color;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s ease, font-size 0.3s ease;
+
+    &:hover {
+      color: $menu-hover-color;
+      font-size: 17px;
+    }
+  }
+}
+
+.content {
+  padding: 0;
+  transition: margin-left 0.3s ease;
+}
